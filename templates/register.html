@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Polka - Rejestracja</title>
+    <link rel="stylesheet" href="/static/css/header.css">
+    <link rel="stylesheet" href="/static/css/auth.css">
+    <link rel="stylesheet" href="/static/css/footer.css">
+</head>
+<body>
+{% include 'header.html' %}
+<div class="auth-container">
+    <div class="auth-box">
+        <h1>Rejestracja</h1>
+        {% if error %}
+    <p style="color: darkred; text-align: center;">{{ error }}</p>
+{% endif %}
+
+        <form action="/register" method="POST" class="auth-form">
+            <input type="text" name="username" placeholder="Nazwa użytkownika" required class="auth-input">
+            <input type="email" name="email" placeholder="Poczta" required class="auth-input">
+            <input type="password" name="password" placeholder="Hasło" required class="auth-input">
+            <div class="auth-code-row">
+                <input type="text" name="code" placeholder="Kodeks" class="auth-input">
+                <button type="button" class="auth-confirm-btn">Potwierdzić</button>
+            </div>
+         
+            <button type="submit" class="auth-submit-btn">Załóż konto</button>
+        </form>
+        <div class="auth-bottom-text"><a href="/login">Masz już konto? Zaloguj się</a></div>
+    </div>
+</div>
+{% include 'footer.html' %}
+</body>
+</html>

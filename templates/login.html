@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Polka - Zaloguj się</title>
+    <link rel="stylesheet" href="/static/css/header.css">
+    <link rel="stylesheet" href="/static/css/auth.css">
+    <link rel="stylesheet" href="/static/css/footer.css">
+</head>
+<body>
+{% include 'header.html' %}
+
+<div class="auth-container">
+    <div class="auth-box">
+        <h1>Zaloguj się do konta</h1>
+
+        <form action="/login" method="POST" class="auth-form">
+            <input type="email" name="email" placeholder="Poczta" required class="auth-input">
+            <input type="password" name="password" placeholder="Hasło" required class="auth-input">
+            
+            <div class="auth-code-row">
+                <input type="text" name="code" placeholder="Kodeks" class="auth-input">
+                <button type="button" class="auth-confirm-btn">Potwierdzić</button>
+            </div>
+
+
+            {% if error %}
+                <p style="color: red; margin: 5px 0 0 0; font-size: 14px;">{{ error }}</p>
+            {% endif %}
+
+            <button type="submit" class="auth-submit-btn">Załóż konto</button>
+        </form>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+
+</body>
+</html>

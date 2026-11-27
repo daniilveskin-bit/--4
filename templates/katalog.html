@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Polka - Katalog</title>
+    <link rel="stylesheet" href="/static/css/header.css">
+    <link rel="stylesheet" href="/static/css/katalog.css">
+    <link rel="stylesheet" href="/static/css/footer.css">
+</head>
+
+<body>
+
+
+{% include 'header.html' %}
+
+<div class="Content">
+    <div class="Title-wrap">
+        <div class="line"></div>
+        <h1>KATALOG</h1>
+        <div class="line"></div>
+    </div>
+
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-image" style="background-image: url('/static/img/{{ product.image }}');"></div>
+            <div class="product-info">
+
+                <div class="product-details">
+                    <h3>{{ product.title }}</h3>
+                    <p>Koszt: {{ product.price }}</p>
+                </div>
+            </div>
+
+            <div class="product-bottom">
+                <button class="zamowit-btn">Zamówić</button>
+                <div class="heart-icon {% if product.id in favorites %}active{% endif %}" data-id="{{ product.id }}">♡</div>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.heart-icon').forEach(function(heart) {
+        heart.addEventListener('click', async function(e) {
+            e.preventDefault();
+            const productId = this.getAttribute('data-id');
+            try {
+                const response = await fetch('/api/favorites/' + productId, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                if (response.status === 401) {
+                    window.location.href = '/account';
+                    return;
+                }
+                const data = await response.json();
+                if (data.status === 'added') {
+                    this.classList.add('active');
+                } else if (data.status === 'removed') {
+                    this.classList.remove('active');
+                    if (window.location.pathname === '/favorites') {
+                        window.location.reload();
+                    }
+                }
+            } catch (error) {
+                console.error('Ошибка при работе с избранным:', error);
+            }
+        });
+    });
+});
+</script>
+
+{% include 'footer.html' %}
+
+
+</body>
+</html>

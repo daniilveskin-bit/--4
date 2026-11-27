@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Polka - Nowość</title>
+    <link rel="stylesheet" href="/static/css/header.css">
+    <link rel="stylesheet" href="/static/css/news.css">
+    <link rel="stylesheet" href="/static/css/footer.css">
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<div class="Content">
+
+    <div class="Title-wrap">
+        <div class="line"></div>
+        <h1>NOWOŚĆ</h1>
+        <div class="line"></div>
+    </div>
+    <div class="news-block">
+
+        <div class="news-img" style="background-image: url('/static/img/news.png'); background-size: cover; background-position: center;"></div>
+
+        <div class="news-text">
+            <h2>New magazin</h2>
+            <p>W końcu otwieramy nowy punkt naszego sklepu.
+                Będziemy czekać na nasze otwarcie 1.12.2026 r. pod
+                adresem luksusowej 16 na 2 piętrze.
+            </p>
+        </div>
+    </div>
+
+    <div class="news-block" style="margin-top: 50px;">
+        <div class="news-img" style="background-image: url('/static/img/news2.jpg');"></div>
+        <div class="news-text">
+            <h2>Święta każdego dnia</h2>
+            <p>Teraz w naszym sklepie odbędzie się piątkowy wieczór
+                z gorącą herbatą i książkami.
+            </p>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+</body>
+</html>

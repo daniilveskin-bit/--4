@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Polka - Konto</title>
+    <link rel="stylesheet" href="/static/css/auth.css">
+    <link rel="stylesheet" href="/static/css/footer.css">
+    <link rel="stylesheet" href="/static/css/header.css">
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<div class="auth-container">
+
+    <div class="auth-box">
+        <div class="auth-choice-title">Czy masz konto?</div>
+        <div class="auth-choice-buttons">
+            <a href="/login" class="auth-choice-btn">Tak, Zaloguj się</a>
+            <a href="/register" class="auth-choice-btn">Nie, Zarejestruj się</a>
+        </div>
+    </div>
+</div>
+
+{% include 'footer.html' %}
+</body>
+</html>
